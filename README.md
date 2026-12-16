@@ -6,7 +6,7 @@ This branch contains the editable ordinary buildings for [CANOPY Geometry · Avo
 
 The grid is British National Grid (EPSG:27700). For tile indices x, y, add the tile centre (376500 + 1000x, 166500 + 1000y) to a footprint vertex to recover BNG easting and northing in metres. The group translation is relative to (380000, 170000). Heights are metres above Ordnance Datum Newlyn. A base can be a buried plinth or the floor of a supported building. The first ring is the exterior and later rings are courtyards. Every ring is open at the end. Keep the full plan in its centroid tile, including parts outside that square.
 
-There are 595,370 building groups with 597,072 profiles in 2,315 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
+There are 595,370 building groups with 597,160 profiles in 2,315 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
 
 After editing, regenerate the affected evidence, search, district data and pins in the web tree. Its `tools/pack_buildings.py` verifies module lengths and SHA-256 values before packing. The site and this branch share no deployment settings.
 
@@ -26,9 +26,15 @@ An earlier pass refitted 287 estimated roofs in 208 squares. For 114 profiles th
 
 ## Plans located after the first building survey
 
-The latest 61 affected squares include 111 additional Microsoft outlines from Overture. A position from OS Open UPRN was required inside each plan. No property numbers are published. Each of the six plans crossing a grid line remains wholly in its centroid square. The 111 groups contain 114 profiles because both dated surfaces support separate roof levels on three plans.
+An earlier update in 61 squares added 111 additional Microsoft outlines from Overture. A position from OS Open UPRN was required inside each plan. No property numbers are published. Each of the six plans crossing a grid line remains wholly in its centroid square. The 111 groups contain 114 profiles because both dated surfaces support separate roof levels on three plans.
 
 Only one new flat profile uses an unchanged interior level from two surveys. Thirty-six more profiles use inferred heights fitted to the available surface data. The other 77 use estimates from similar plans or, for the 33 outlines at Little Wood Park, a local estimate of 4.2 m. Historical coverage can predate a structure, include tree crowns or depict a previous building. All new roof details and window layouts are illustrative. For individual observations see the corresponding website's `docs/mapped-plans.csv` and building evidence.
+
+## Stepped flat roofs in 60 squares
+
+The same 80 mapped outlines now carry 168 flat sections. No exterior plan, courtyard or group identifier changed. Each plan has one ground plane. Its separate profiles inherit the wall finish, storey spacing and street openings. Internal cuts have no windows or storefronts. Eleven estimated shop heights were reduced below the lower eaves.
+
+The split is inferred. National and archived Environment Agency surveys support a change of level in the same part of the outline. The two planes were fitted from registered pixels and the area of every external boundary was checked against the prior model. All 168 tops remain estimates. The website records both the fixed-mask comparison and each new profile in its stepped roof tables.
 
 ## Data and attribution
 
