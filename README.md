@@ -14,6 +14,12 @@ After editing, regenerate the affected evidence, search, district data and pins 
 
 The 12 mapped Bristol footprints with separate tower sections use the same group and house commands as other buildings. Their internal part boundaries follow estimated height breaks in Environment Agency surfaces and point returns. Thin uprights and pinnacles may have too little inset area for a raster comparison. Their heights are estimates. The web branch holds observations by group and profile ID. When editing, retain the full footprint and update support indices if the number or order of parts changes.
 
+## Reading buildings on slopes
+
+The base is the lower edge of a continuous plinth. On a hillside the visible starts of the window bays follow the floor grade. For a local vertex (x, y) and `floorGrade` equal to [u, v, a, b], the inferred reference level is `base + (x − u) × a + (y − v) × b`. It need not be the surveyed height of a doorway or interior floor.
+
+This revision changes that plane on 747 profiles in 304 cells. It keeps all plan rings, building IDs, bases, roofs, appearance parameters and survey classes. The web catalogue supplies support levels separately for intentionally raised structures. The grade table in the web tree reports the residuals against its terrain triangles, including the remaining departures over 2 m.
+
 ## Data and attribution
 
 The derived building database in these modules is available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Original contributors and source terms are listed below.
