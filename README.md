@@ -6,7 +6,7 @@ This branch contains the editable ordinary buildings for [CANOPY Geometry · Avo
 
 The grid is British National Grid (EPSG:27700). For tile indices x, y, add the tile centre (376500 + 1000x, 166500 + 1000y) to a footprint vertex to recover BNG easting and northing in metres. The group translation is relative to (380000, 170000). Heights are metres above Ordnance Datum Newlyn. A base can be a buried plinth or the floor of a supported building. The first ring is the exterior and later rings are courtyards. Every ring is open at the end. Keep the full plan in its centroid tile, including parts outside that square.
 
-There are 595,370 building groups with 597,160 profiles in 2,315 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
+There are 595,370 building groups with 597,248 profiles in 2,315 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
 
 After editing, regenerate the affected evidence, search, district data and pins in the web tree. Its `tools/pack_buildings.py` verifies module lengths and SHA-256 values before packing. The site and this branch share no deployment settings.
 
@@ -35,6 +35,12 @@ Only one new flat profile uses an unchanged interior level from two surveys. Thi
 The same 80 mapped outlines now carry 168 flat sections. No exterior plan, courtyard or group identifier changed. Each plan has one ground plane. Its separate profiles inherit the wall finish, storey spacing and street openings. Internal cuts have no windows or storefronts. Eleven estimated shop heights were reduced below the lower eaves.
 
 The split is inferred. National and archived Environment Agency surveys support a change of level in the same part of the outline. The two planes were fitted from registered pixels and the area of every external boundary was checked against the prior model. All 168 tops remain estimates. The website records both the fixed-mask comparison and each new profile in its stepped roof tables.
+
+## Parallel pitches and lower wings
+
+Fourteen mapped buildings in eleven squares have 102 roof profiles. Some long halls carry several parallel ridges, with separate roofs over lower wings. Each building remains in one source group and keeps its exterior and its existing floor plane. Each face uses the public flat, skillion or gabled primitive. A steep slope may need several coplanar strips to respect the house rise limit. Edges between sections receive no openings. The cladding, covering and storey parameters are inherited estimates.
+
+These are inferred profiles. Station positions and elevations were estimated from Environment Agency survey returns. Four low spans retain large discrepancies under high returns. One 8.44 m² corner continues a neighbouring slope with only one interior return on each date. The matching web release includes whole-plan and profile checks in `docs/pitched-plans.csv` and `docs/pitched-heights.csv`. The existing stepped roof tables describe an earlier, separate set of buildings.
 
 ## Data and attribution
 
