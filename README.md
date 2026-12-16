@@ -1,0 +1,20 @@
+# Avon building sources
+
+This branch contains the editable ordinary buildings for [CANOPY Geometry · Avon](https://github.com/CANOPY-WORLD/canopy-geometry-avon). Each file under `buildings/b_x_y/scene.js` returns one district in the public [CANOPY Geometry Demo](https://github.com/CANOPY-WORLD/canopy-geometry-demo) house vocabulary. The data includes Bristol, Bath, the Cam and Wellow valleys and the wider Bristol Avon catchment.
+
+## Coordinates and edits
+
+The grid is British National Grid (EPSG:27700). For tile indices x, y, add the tile centre (376500 + 1000x, 166500 + 1000y) to a footprint vertex to recover BNG easting and northing in metres. The group translation is relative to (380000, 170000). Heights are metres above Ordnance Datum Newlyn. A base can be a buried plinth or the floor of a supported building. The first ring is the exterior and later rings are courtyards. Every ring is open at the end. Keep the full plan in its centroid tile, including parts outside that square.
+
+There are 595,259 building groups with 596,922 profiles in 2,315 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
+
+After editing, regenerate the affected evidence, search, district data and pins in the web tree. Its `tools/pack_buildings.py` verifies module lengths and SHA-256 values before packing. The site and this branch share no deployment settings.
+
+## Data and attribution
+
+The derived building database in these modules is available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Original contributors and source terms are listed below.
+
+- © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Geofabrik extracts for England](https://download.geofabrik.de/europe/united-kingdom/england.html) for Bristol, Dorset, Gloucestershire, Somerset and Wiltshire were retrieved on 15 December 2026. OSM ways, relations and building parts include mapped and repaired outlines.
+- [Overture Maps Foundation](https://overturemaps.org/) Buildings, release 2026-11-18.0, under ODbL 1.0. Includes Microsoft ML Buildings and OpenStreetMap contributors. See [Overture attribution](https://docs.overturemaps.org/attribution/). Predicted outlines require local checks.
+- Contains OS data © Crown copyright and database right 2026. [OS OpenMap Local](https://www.ordnancesurvey.co.uk/products/os-open-map-local), OS OpenData, available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+- Contains Environment Agency information © Environment Agency copyright and/or database right 2022 and 2026. The [1 m composite terrain](https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m), [national and historical LiDAR](https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme-licence-info) informed model elevations, roof shapes and tower subdivisions. Available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

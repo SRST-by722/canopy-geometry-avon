@@ -1,0 +1,7 @@
+export default function build({group,house}){
+return group("b_2_17",[
+group("bld_os_40ffc7b3e4d34d39a287cb3a4670b3e5",[house("p0",[[[476.16,-243.28],[474.26,-237.86],[470.42,-239.2],[472.32,-244.63]]],{"base":150.925,"floorGrade":[476.139,-236.111,-0.0163462,-0.02945701],"top":153.31,"roof":"flat","rise":0.0,"angle":1.90738911,"finish":"plain:ragstone","cover":"roof:flat:2","tint":[1.023,1.015,1.006],"bay":4.07,"storey":2.187,"sill":0.087,"bays":[0,0,0,0],"overhang":0.067,"frameDepth":0,"fascia":0.106,"gutter":0})]),
+group("bld_osm_w938174210",[house("p0",[[[487.95,-225.768],[492.062,-240.799],[509.646,-236.024],[505.541,-220.992]]],{"base":150.174,"floorGrade":[514.918,-226.42,-0.01915721,-0.0053193],"top":155.531,"roof":"gabled","rise":1.785,"angle":0.26515951,"finish":"facade:metal_clad:1","cover":"roof:lead:0","tint":[0.951,0.955,0.955],"bay":3.037,"storey":3.27,"sill":0.131,"bays":[5,6,5,6],"overhang":0.169,"frameDepth":0.085,"fascia":0.144,"gutter":0.076})]),
+group("bld_osm_w938174212",[house("p0",[[[431.095,-119.652],[432.767,-122.818],[436.97,-120.956],[434.582,-118.343]]],{"base":142.685,"floorGrade":[434.823,-117.73,-0.03089781,-0.11137916],"top":151.204,"roof":"flat","rise":0.0,"angle":0.41703167,"finish":"facade:portland_stone:1","cover":"roof:flat:0","tint":[0.941,0.929,0.905],"bay":2.298,"storey":2.717,"sill":0.109,"bays":[0,0,0,0],"overhang":0.067,"frameDepth":0,"fascia":0.106,"gutter":0})])
+],"district").at(-1500,13500,0)
+}
