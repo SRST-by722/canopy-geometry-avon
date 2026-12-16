@@ -6,9 +6,13 @@ This branch contains the editable ordinary buildings for [CANOPY Geometry · Avo
 
 The grid is British National Grid (EPSG:27700). For tile indices x, y, add the tile centre (376500 + 1000x, 166500 + 1000y) to a footprint vertex to recover BNG easting and northing in metres. The group translation is relative to (380000, 170000). Heights are metres above Ordnance Datum Newlyn. A base can be a buried plinth or the floor of a supported building. The first ring is the exterior and later rings are courtyards. Every ring is open at the end. Keep the full plan in its centroid tile, including parts outside that square.
 
-There are 595,259 building groups with 596,922 profiles in 2,315 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
+There are 595,259 building groups with 596,958 profiles in 2,315 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
 
 After editing, regenerate the affected evidence, search, district data and pins in the web tree. Its `tools/pack_buildings.py` verifies module lengths and SHA-256 values before packing. The site and this branch share no deployment settings.
+
+## Interpreting the Bristol roof sections
+
+The 12 mapped Bristol footprints with separate tower sections use the same group and house commands as other buildings. Their internal part boundaries follow estimated height breaks in Environment Agency surfaces and point returns. Thin uprights and pinnacles may have too little inset area for a raster comparison. Their heights are estimates. The web branch holds observations by group and profile ID. When editing, retain the full footprint and update support indices if the number or order of parts changes.
 
 ## Data and attribution
 
