@@ -1,12 +1,12 @@
 # Avon building sources
 
-This branch contains the editable ordinary buildings for [CANOPY Geometry · Avon](https://github.com/CANOPY-WORLD/canopy-geometry-avon). Each file under `buildings/b_x_y/scene.js` returns one district in the public [CANOPY Geometry Demo](https://github.com/CANOPY-WORLD/canopy-geometry-demo) house vocabulary. The data includes Bristol, Bath, the Cam and Wellow valleys and the wider Bristol Avon catchment.
+This branch contains the editable ordinary buildings for [CANOPY Geometry · Avon](https://github.com/CANOPY-WORLD/canopy-geometry-avon). Each file under `buildings/b_x_y/scene.js` returns one district in the public [CANOPY Geometry Demo](https://github.com/CANOPY-WORLD/canopy-geometry-demo) house vocabulary. The data includes Bristol, Bath, the Cam and Wellow valleys and the wider Bristol Avon catchment. It also includes an adjoining extension around Avonmouth, Portishead, the lower Severn and both bridge corridors.
 
 ## Coordinates and edits
 
 The grid is British National Grid (EPSG:27700). For tile indices x, y, add the tile centre (376500 + 1000x, 166500 + 1000y) to a footprint vertex to recover BNG easting and northing in metres. The group translation is relative to (380000, 170000). Heights are metres above Ordnance Datum Newlyn. A base can be a buried plinth or the floor of a supported building. The first ring is the exterior and later rings are courtyards. Every ring is open at the end. Keep the full plan in its centroid tile, including parts outside that square.
 
-There are 595,370 building groups with 597,248 profiles in 2,315 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
+There are 626,351 building groups with 628,243 profiles in 2,455 modules. Source records are partitioned at genuine plan overlaps. The same source may contribute more than one polygon. Roof forms, grades, elevations, finishes, windows, shops, chimneys and plant are model estimates. Only individual tops identified by the matching site's evidence records as `datum` directly retain a screened two-survey interior observation. Raw surface returns can include vegetation, equipment and structures above the building. The separate evidence tables are keyed to the exact module digest and profile order.
 
 After editing, regenerate the affected evidence, search, district data and pins in the web tree. Its `tools/pack_buildings.py` verifies module lengths and SHA-256 values before packing. The site and this branch share no deployment settings.
 
@@ -42,6 +42,16 @@ Fourteen mapped buildings in eleven squares have 102 roof profiles. Some long ha
 
 These are inferred profiles. Station positions and elevations were estimated from Environment Agency survey returns. Four low spans retain large discrepancies under high returns. One 8.44 m² corner continues a neighbouring slope with only one interior return on each date. The matching web release includes whole-plan and profile checks in `docs/pitched-plans.csv` and `docs/pitched-heights.csv`. The existing stepped roof tables describe an earlier, separate set of buildings.
 
+## Port and lower Severn extension
+
+The adjoining 241 squares add 30,981 building groups and 30,995 profiles in 140 modules. A centroid owns the whole building, even where the wall crosses a tile boundary. The remaining squares include tidal flats, unmapped land, a bridge portal and parts of buildings centred elsewhere. The extension is outside the red line.
+
+The extension uses the same house grammar. Geofabrik regional extracts include Wales. OS OpenMap Local and Overture Buildings supplement mapped plans. Heights are compared with registered survey samples on both dates where available. The two observation pools keep flight dates at least 180 days apart. Some comparisons use 2 m data. Welsh Government terrain and historic Natural Resources Wales surveys supplement the Environment Agency coverage.
+
+Of 28,742 profiles with at least five interior returns in each comparison, the median of the larger absolute top discrepancy is 0.333 m and 3,621 exceed 2 m. These are consistency checks against survey inputs. Only 670 tops retain a screened interior level unchanged. Building use, cladding, eaves, openings, plant and any reconstructed roof are estimates. Mapped construction can postdate both surveys. Ambiguous plans, terrain slope and mixed vegetation also affect comparisons.
+
+The visible floor plane was adjusted on 347 extension profiles. Twenty-five still depart from some wall contact by more than 2 m. A buried plinth underlies each ordinary wall. Fourteen existing plinths continue farther down into the new neighbouring terrain. Their visible grades, plan vertices and roof levels are retained. The site carries the exact comparison ledgers and the visibility rule for superseded edge patches.
+
 ## Data and attribution
 
 The derived building database in these modules is available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Original contributors and source terms are listed below.
@@ -50,3 +60,5 @@ The derived building database in these modules is available under the [Open Data
 - [Overture Maps Foundation](https://overturemaps.org/) Buildings, release 2026-11-18.0, under ODbL 1.0. Includes Microsoft ML Buildings and OpenStreetMap contributors. See [Overture attribution](https://docs.overturemaps.org/attribution/). Predicted outlines require local checks.
 - Contains OS data © Crown copyright and database right 2026. [OS OpenMap Local](https://www.ordnancesurvey.co.uk/products/os-open-map-local) and [OS Open UPRN](https://www.ordnancesurvey.co.uk/products/os-open-uprn) from December 2026, OS OpenData, available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 - Contains Environment Agency information © Environment Agency copyright and/or database right 2022 and 2026. The [1 m composite terrain](https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m), [national and historical LiDAR](https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme-licence-info) informed model elevations, roof shapes and tower subdivisions. Available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+- [Geofabrik Wales](https://download.geofabrik.de/europe/united-kingdom/wales.html) uses the same OpenStreetMap licence.
+- Contains Welsh Government information. [Welsh Government LiDAR](https://datamap.gov.wales/layers/geonode%3Awelsh_government_lidar_tile_catalogue_2020_2023) and the [Natural Resources Wales LiDAR archive](https://datamap.gov.wales/layers/geonode%3Anrw_lidar_tile_catalogue_archive) are available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved.
